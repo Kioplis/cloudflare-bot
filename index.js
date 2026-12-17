@@ -744,7 +744,7 @@ async function renameWorkerPanel(token, accountId, oldName, newName) {
 	bindings.push({ type: 'secret_text', name: 'CF_API_TOKEN', text: token });
 	bindings.push({ type: 'plain_text', name: 'WORKER_NAME', text: newName });
 
-	const metadata = { main_module: 'panel.js', compatibility_date: '2024-09-01', bindings };
+	const metadata = { main_module: 'panel.js', compatibility_date: '2024-09-01', compatibility_flags: ['allow_eval_during_startup'], bindings };
 	const form = new FormData();
 	form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
 	form.append('panel.js', new Blob([WORKER_SOURCE], { type: 'application/javascript+module' }), 'panel.js');
@@ -795,7 +795,7 @@ async function deployPanel(token, accountId) {
 	// 2. Upload worker script with bindings
 	const metadata = {
 		main_module: 'panel.js',
-		compatibility_date: '2024-09-01',
+		compatibility_date: '2024-09-01', compatibility_flags: ['allow_eval_during_startup'],
 		bindings: [
 			{ type: 'd1', name: 'DB', id: databaseId },
 			{ type: 'plain_text', name: 'CF_ACCOUNT_ID', text: accountId },
@@ -856,7 +856,7 @@ async function updatePanel(token, accountId, workerName) {
 
 	const metadata = {
 		main_module: 'panel.js',
-		compatibility_date: '2024-09-01',
+		compatibility_date: '2024-09-01', compatibility_flags: ['allow_eval_during_startup'],
 		bindings,
 	};
 
